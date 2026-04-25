@@ -1,0 +1,8 @@
+{
+  "scenario_id": "LND_KRL_04",
+  "region": "Kerala Western Ghats",
+  "disaster_type": "Landslide",
+  "risk_level": "High",
+  "constraints": ["Blocked hill roads","Continuous rainfall","Remote villages"],
+  "available_resources": {"rescue_teams":15,"earth_movers":12,"helicopters":3,"medical_kits":600}
+}

@@ -1,0 +1,13 @@
+
+{
+  "scenario_id": "EQ_UTK_01",
+  "region": "Uttarakhand Himalayas",
+  "disaster_type": "Earthquake",
+  "risk_level": "Very High",
+  "constraints": ["Aftershocks", "Road blockages"],
+  "available_resources": {
+    "ambulances": 12,
+    "rescue_teams": 20,
+    "helicopters": 4
+  }
+}

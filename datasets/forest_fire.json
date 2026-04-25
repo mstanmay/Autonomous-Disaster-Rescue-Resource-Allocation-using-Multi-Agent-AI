@@ -1,0 +1,8 @@
+{
+  "scenario_id": "FIR_MP_06",
+  "region": "Central Indian Forest Zone",
+  "disaster_type": "Forest Fire",
+  "risk_level": "High",
+  "constraints": ["Fire spread due to wind","Limited water access"],
+  "available_resources": {"fire_engines":15,"forest_fire_teams":22,"water_bowsers":18}
+}

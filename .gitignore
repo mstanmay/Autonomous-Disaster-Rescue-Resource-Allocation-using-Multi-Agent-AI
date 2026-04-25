@@ -1,0 +1,13 @@
+node_modules/
+.env
+.DS_Store
+dist/
+build/
+npm-debug.log*
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.tempmediaStorage/
+brain/
+logs/

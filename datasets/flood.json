@@ -1,0 +1,8 @@
+{
+  "scenario_id": "FLD_BHR_02",
+  "region": "Bihar Flood Plains",
+  "disaster_type": "Flood",
+  "risk_level": "High",
+  "constraints": ["Submerged roads","Water contamination","Slow drainage"],
+  "available_resources": {"boats":40,"rescue_teams":25,"temporary_shelters":20,"food_packets":8000}
+}

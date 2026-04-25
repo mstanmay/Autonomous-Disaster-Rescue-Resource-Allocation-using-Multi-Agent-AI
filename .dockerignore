@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+.git
+.env
+.DS_Store
+dist
+build
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+react-frontend/node_modules
+react-frontend/dist
+.venv
+__pycache__
+*.pyc
+.ipynb_checkpoints

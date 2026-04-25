@@ -1,0 +1,8 @@
+{
+  "scenario_id": "CYC_ODI_03",
+  "region": "Odisha Coastal Belt",
+  "disaster_type": "Cyclone",
+  "risk_level": "Very High",
+  "constraints": ["High wind speed","Storm surge","Communication blackout"],
+  "available_resources": {"cyclone_shelters":35,"evacuation_buses":60,"medical_teams":20,"food_packets":10000}
+}

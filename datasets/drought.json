@@ -1,0 +1,8 @@
+{
+  "scenario_id": "DRT_RAJ_05",
+  "region": "Rajasthan Arid Zone",
+  "disaster_type": "Drought",
+  "risk_level": "High",
+  "constraints": ["Water scarcity","Long transport distances"],
+  "available_resources": {"water_tankers":30,"temporary_storage_units":12,"food_grain_units":5000}
+}

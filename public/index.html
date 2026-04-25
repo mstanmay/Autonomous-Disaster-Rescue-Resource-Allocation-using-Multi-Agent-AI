@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Autonomous Disaster Rescue and Resource Allocation System using Multi-Agent AI with Blockchain Integration">
+  <title>Disaster Rescue AI — Multi-Agent Command Center</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<!-- Login Overlay -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div style="font-size:48px;margin-bottom:16px">🚨</div>
+    <h1>DISASTER RESCUE AI</h1>
+    <p>Multi-Agent Command Center • Blockchain Secured</p>
+    <input class="login-input" type="text" id="loginUser" placeholder="Commander Username" value="commander" />
+    <input class="login-input" type="password" id="loginPass" placeholder="Access Password" value="rescue2026" />
+    <button class="login-btn" id="loginBtn" onclick="handleLogin()">🔐 Authenticate & Enter</button>
+    <div class="login-error" id="loginError">Authentication failed. Check credentials.</div>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-agent" id="loadingAgent">Initializing agents...</div>
+  <div class="loading-text" id="loadingText">Please wait while the multi-agent system processes the scenario</div>
+  <div class="simulation-progress" style="width:400px"><div class="simulation-progress-bar" id="simProgress"></div></div>
+</div>
+
+<!-- Main App -->
+<div class="app-container" id="appContainer" style="display:none">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="logo">🚨</div>
+      <div>
+        <h1>DISASTER RESCUE AI</h1>
+        <span>Multi-Agent Autonomous Command Center v2.0</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-status"><div class="status-dot"></div>System Operational</div>
+      <select id="langSelect" style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: #fff; padding: 4px 8px; border-radius: 4px;">
+        <option value="en">English</option>
+        <option value="hi">Hindi (हिंदी)</option>
+        <option value="kn">Kannada (ಕನ್ನಡ)</option>
+        <option value="ta">Tamil (தமிழ்)</option>
+        <option value="te">Telugu (తెలుగు)</option>
+        <option value="bn">Bengali (বাংলা)</option>
+      </select>
+      <div class="blockchain-badge" id="sosBadge" style="background: rgba(239, 68, 68, 0.2); color: #ef4444; border-color: rgba(239, 68, 68, 0.4);">🚨 SOS: <span id="sosCount">0</span> Active</div>
+      <button class="logout-btn" onclick="handleLogout()">⏻ Logout</button>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="dashboard" data-i18n="UI_TAB_DASHBOARD">📊 Dashboard</button>
+    <button class="tab-btn" data-tab="agents" data-i18n="UI_TAB_AGENTS">🤖 Agent Fleet</button>
+    <button class="tab-btn" data-tab="simulation" data-i18n="UI_TAB_SIM">▶ Run Simulation</button>
+    <button class="tab-btn" data-tab="results" data-i18n="UI_TAB_RESULTS">📈 Results & Map</button>
+    <button class="tab-btn" data-tab="voice" data-i18n="UI_TAB_VOICE">🎙️ AI Voice Command</button>
+    <button class="tab-btn" data-tab="sos" data-i18n="UI_TAB_SOS">🚨 Emergency SOS</button>
+    <button class="tab-btn" data-tab="nasa" data-i18n="UI_TAB_NASA">📡 NASA Satellite</button>
+    <button class="tab-btn" data-tab="fault" data-i18n="UI_TAB_FAULT">🛡️ Fault Tolerance</button>
+  </nav>
+
+  <!-- Dashboard Tab -->
+  <section class="tab-content active" id="tab-dashboard">
+    <div class="section-title">System Overview <span class="badge">Live</span></div>
+    <div class="card-grid-4" id="dashMetrics"></div>
+    <div style="margin-top:24px" class="card-grid-3">
+      <div class="card">
+        <div class="section-title" style="font-size:16px">🤖 Agent Fleet Status</div>
+        <div id="dashAgentList"></div>
+      </div>
+      <div class="card">
+        <div class="section-title" style="font-size:16px">📡 Communication Network</div>
+        <canvas id="comm-canvas" width="400" height="300"></canvas>
+      </div>
+      <div class="card">
+        <div class="section-title" style="font-size:16px">🎙️ AI Voice Assistant</div>
+        <div style="text-align:center;padding:20px;">
+          <div style="font-size:32px;margin-bottom:12px;" id="dashMicIcon">🎤</div>
+          <div style="font-size:14px;color:var(--text-secondary);margin-bottom:16px">Voice commands active</div>
+          <button class="run-simulation-btn" onclick="startVoiceCommand()" style="font-size:12px;padding:8px 16px;">Start Listening</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live News Bulletin -->
+    <div style="margin-top:24px" class="card">
+      <div class="section-title" style="font-size:16px"><span data-i18n="UI_NEWS_HEADER">📰 Live Global Disaster News</span> <span class="badge" style="background:#3b82f6">Real-time Feed</span></div>
+      <div id="dashNewsList" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:16px;padding:12px 0;">
+        <div style="color:var(--text-muted);padding:20px;text-align:center;grid-column:1/-1">Fetching latest news bulletins...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agent Fleet Tab -->
+  <section class="tab-content" id="tab-agents">
+    <div class="section-title">Multi-Agent Fleet <span class="badge">7 Agents</span></div>
+    <div class="card-grid" id="agentGrid"></div>
+  </section>
+
+  <!-- Simulation Tab -->
+  <section class="tab-content" id="tab-simulation">
+    <div class="section-title"><span data-i18n="UI_HEADER_SIM">Select Disaster Scenario</span> <span class="badge" data-i18n="UI_SUB_SIM">Choose & Run</span></div>
+    <div class="card-grid" id="scenarioGrid"></div>
+    <div style="text-align:center;margin-top:32px">
+      <button class="run-simulation-btn" id="runSimBtn" onclick="runSimulation()" disabled data-i18n="UI_BTN_RUN">
+        ▶ LAUNCH MULTI-AGENT SIMULATION
+      </button>
+      <p style="color:var(--text-muted);font-size:12px;margin-top:8px">Select a scenario above to begin</p>
+    </div>
+  </section>
+
+  <!-- Results Tab -->
+  <section class="tab-content" id="tab-results">
+    <div class="section-title"><span data-i18n="UI_HEADER_RESULTS">Simulation Results</span> <span class="badge" id="resultsBadge">No data</span></div>
+    <div id="resultsContent">
+      <div class="card" style="text-align:center;padding:60px">
+        <p style="font-size:48px;margin-bottom:16px">📊</p>
+        <p style="color:var(--text-secondary)" data-i18n="UI_RESULTS_PLACEHOLDER">Run a simulation to see results, map visualization, and metrics</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Voice Tab -->
+  <section class="tab-content" id="tab-voice">
+    <div class="section-title"><span data-i18n="UI_TAB_VOICE">AI Voice Command</span> <span class="badge">Speech Recognition</span></div>
+    <div class="card" style="text-align:center;padding:60px;position:relative;overflow:hidden">
+      <div id="voiceRipples" class="voice-ripples"></div>
+      <button id="mainMicBtn" class="mic-btn" onclick="toggleVoiceCommand()">🎙️</button>
+      <h3 style="margin-top:24px;font-size:24px" id="voiceStatus" data-i18n="UI_VOICE_CLICK">Click to speak...</h3>
+      <div style="margin-top:16px;font-size:15px;color:var(--text-muted);min-height:60px" id="voiceTranscript"></div>
+      <div style="margin-top:8px;font-size:13px;color:var(--text-secondary)" id="voiceCmdHint" data-i18n="UI_VOICE_CMD_HINT">Try: "Run simulation" &middot; "Agent fleet" &middot; "Emergency SOS"</div>
+      <div id="voiceResponse" style="margin-top:24px;padding:16px;background:rgba(0,0,0,0.2);border-radius:8px;color:var(--accent-green);font-family:'JetBrains Mono',monospace;display:none"></div>
+    </div>
+  </section>
+
+  <!-- SOS System Tab -->
+  <section class="tab-content" id="tab-sos">
+    <div class="section-title"><span data-i18n="UI_TAB_SOS">Emergency SOS System</span> <span class="badge" style="background:#ef4444" data-i18n="UI_SOS_BADGE">Live Beacons</span></div>
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:24px;">
+      <div class="card" style="height:500px;overflow-y:auto" id="sosList">
+        <div style="text-align:center;padding:40px;color:var(--text-muted)" data-i18n="UI_SOS_EMPTY">No active SOS beacons</div>
+      </div>
+      <div class="card">
+        <div id="sosMap" style="width:100%;height:460px;border-radius:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NASA Satellite Tab -->
+  <section class="tab-content" id="tab-nasa">
+    <div class="section-title"><span data-i18n="UI_TAB_NASA">NASA Satellite Monitoring</span> <span class="badge" style="background:#0b3d91">NASA EONET</span></div>
+    <div class="card" style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h3 data-i18n="UI_NASA_HEADER">Global Hazard Tracking</h3>
+        <p style="color:var(--text-secondary);font-size:14px" data-i18n="UI_NASA_SUB">Real-time data from NASA's Earth Observatory Natural Event Tracker</p>
+      </div>
+      <button class="run-simulation-btn" onclick="fetchNasaEvents()" style="margin:0" data-i18n="UI_NASA_REFRESH">Refresh Data</button>
+    </div>
+    <div id="nasaEventsGrid" class="card-grid">
+      <div class="card" style="text-align:center;padding:40px;grid-column: span 3">
+        <p style="font-size:32px">📡</p>
+        <p style="color:var(--text-muted)" data-i18n="UI_NASA_EMPTY">Click refresh to load satellite data...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fault Tolerance Tab -->
+  <section class="tab-content" id="tab-fault">
+    <div class="section-title"><span data-i18n="UI_TAB_FAULT">Fault Tolerance Testing</span> <span class="badge">Resilience</span></div>
+    <div class="card" style="text-align:center;padding:40px">
+      <p style="font-size:48px;margin-bottom:16px">🛡️</p>
+      <h3 style="margin-bottom:8px" data-i18n="UI_FAULT_TITLE">Agent Failure Simulation</h3>
+      <p style="color:var(--text-secondary);margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto" data-i18n="UI_FAULT_DESC">Tests system resilience by randomly disabling one agent and verifying the remaining agents can continue rescue operations</p>
+      <button class="run-simulation-btn" onclick="runFaultTest()" data-i18n="UI_BTN_FAULT">⚡ RUN FAULT TOLERANCE TEST</button>
+    </div>
+    <div id="faultResults"></div>
+  </section>
+
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

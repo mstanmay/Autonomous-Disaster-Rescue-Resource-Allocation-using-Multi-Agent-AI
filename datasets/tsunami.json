@@ -1,0 +1,8 @@
+{
+  "scenario_id": "TSU_ANI_07",
+  "region": "Andaman & Nicobar Islands",
+  "disaster_type": "Tsunami",
+  "risk_level": "Very High",
+  "constraints": ["Limited evacuation routes","Communication isolation"],
+  "available_resources": {"coast_guard_units":8,"evacuation_boats":20,"medical_teams":10}
+}
